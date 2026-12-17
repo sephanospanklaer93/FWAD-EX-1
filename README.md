@@ -1,7 +1,7 @@
 
 EX-1 Developing a Simple Webserver
 
-Date:
+Date:28/09/2026
 
 AIM:
 
@@ -40,9 +40,109 @@ Step 10:
 Open a browser and navigate to http://127.0.0.1:8000 (or the assigned port).
 
 PROGRAM:
+```
+
+sephano.py
+
+
+from http.server import HTTPServer, BaseHTTPRequestHandler
+content = """
+<html>
+    <head>
+        <title>Laptop Configuration</title>
+    </head>
+    <body>
+        <center>
+        <h1>Name: Sephano Spanklaer</h1>
+        <h2>REF: 26011253</h2>
+        <h4>My Laptop Configuration</h4>
+        </center>
+
+        <center><table border="4">
+            <th>S.No</th>
+            <th>Laptop Type</th>
+            <th>Laptop Info</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>Device Name</td>
+                <td>TravelLite TL15-53M-G2</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Processor</td>
+                <td>Intel(R) Core(TM) 5 210H (2.20 GHz)</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Installed RAM</td>
+                <td>16.0 GB (15.7 GB usable)</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Graphics Card</td>
+                <td>Intel(R) Graphics (128 MB)</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Storage</td>
+                <td>379 GB of 477 GB used</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>Device ID</td>
+                <td>5C43BB50-1C8E-4A5C-820F-B231E8AFD320</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>Product ID</td>
+                <td>00342-42954-11706-AAOEM</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>System Type</td>
+                <td>64-bit operating system, x64-based processor</td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td>Pen and Touch Support</td>
+                <td>No pen or touch input is available for this display</td>
+            </tr>
+        </table></center>
+    </body>
+</html>
+"""
+class myhandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        print("Client request received")
+        self.send_response(200)
+        self.send_header('content-type', 'text/html; charset=utf-8')
+        self.end_headers()
+        self.wfile.write(content.encode())
+server_address = ('',8000)
+httpd = HTTPServer(server_address,myhandler)
+print("my own webserver is running successfully...")
+httpd.serve_forever()
+"""
+class myhandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        print("Client request received")
+        self.send_response(200)
+        self.send_header('content-type', 'text/html; charset=utf-8')
+        self.end_headers()
+        self.wfile.write(content.encode())
+server_address = ('',8000)
+httpd = HTTPServer(server_address,myhandler)
+print("my own webserver is running successfully...")
+httpd.serve_forever()
+
+```
 
 OUTPUT:
+<img width="796" height="446" alt="image" src="https://github.com/user-attachments/assets/bcbcdd76-94cd-4470-a4a2-fa2dc49031ff" />
+
 
 RESULT:
+
 
 The program for implementing simple webserver is executed successfully.
